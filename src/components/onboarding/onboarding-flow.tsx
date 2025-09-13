@@ -5,6 +5,7 @@ import type { PersonalizedWorkoutPlanInput } from '@/ai/flows/personalized-worko
 import { WelcomeStep } from './welcome-step';
 import { GenderStep } from './gender-step';
 import { ProfileStep } from './profile-step';
+import { BmiStep } from './bmi-step';
 import { FitnessLevelStep } from './fitness-level-step';
 import { FrequencyStep } from './frequency-step';
 import { EquipmentStep } from './equipment-step';
@@ -59,6 +60,7 @@ export function OnboardingFlow() {
     { component: WelcomeStep },
     { component: GenderStep },
     { component: ProfileStep },
+    { component: BmiStep },
     { component: FitnessLevelStep },
     { component: FrequencyStep },
     { component: EquipmentStep },
