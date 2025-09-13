@@ -37,8 +37,8 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
                <Image
                   src={maleAvatar.imageUrl}
                   alt="Male avatar"
-                  width={150}
-                  height={225}
+                  width={400}
+                  height={600}
                   className="rounded-lg object-cover aspect-[2/3]"
                   data-ai-hint={maleAvatar.imageHint}
               />
@@ -54,8 +54,8 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
               <Image
                   src={femaleAvatar.imageUrl}
                   alt="Female avatar"
-                  width={150}
-                  height={225}
+                  width={400}
+                  height={600}
                   className="rounded-lg object-cover aspect-[2/3]"
                   data-ai-hint={femaleAvatar.imageHint}
               />
