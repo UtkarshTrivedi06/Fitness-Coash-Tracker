@@ -2,7 +2,6 @@
 import { SelectableCard } from './selectable-card';
 import { QuizStep } from './quiz-step';
 import type { FormData } from './onboarding-flow';
-import { RadioGroup } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 
 type AssessmentStepProps = {
@@ -29,45 +28,37 @@ export function AssessmentStep({ formData, updateFormData, onNext, onBack }: Ass
       <div className="w-full max-w-md space-y-8">
         <div>
           <Label className="font-semibold text-lg mb-3 block">How many pushups can you do?</Label>
-          <RadioGroup 
-            className="grid grid-cols-4 gap-2"
-            value={formData.pushups}
-            onValueChange={value => updateFormData({ pushups: value })}
-          >
+          <div className="grid grid-cols-4 gap-2">
             {pushupRanges.map(range => (
-              <Label key={range} htmlFor={`pushup-${range}`} className={cn(
-                "cursor-pointer rounded-lg border-2 p-3 text-center transition-colors",
-                formData.pushups === range ? "border-primary bg-primary/10" : "border-border hover:bg-accent/50"
-              )}>
-                <input type="radio" name="pushups" value={range} id={`pushup-${range}`} className="sr-only" />
+              <SelectableCard
+                key={range}
+                value={range}
+                selectedValue={formData.pushups}
+                onClick={value => updateFormData({ pushups: value })}
+                className="min-h-[50px] text-sm"
+              >
                 {range}
-              </Label>
+              </SelectableCard>
             ))}
-          </RadioGroup>
+          </div>
         </div>
         <div>
           <Label className="font-semibold text-lg mb-3 block">How many squats can you do?</Label>
-           <RadioGroup 
-            className="grid grid-cols-4 gap-2"
-            value={formData.squats}
-            onValueChange={value => updateFormData({ squats: value })}
-          >
+           <div className="grid grid-cols-4 gap-2">
             {squatRanges.map(range => (
-              <Label key={range} htmlFor={`squat-${range}`} className={cn(
-                "cursor-pointer rounded-lg border-2 p-3 text-center transition-colors",
-                formData.squats === range ? "border-primary bg-primary/10" : "border-border hover:bg-accent/50"
-              )}>
-                <input type="radio" name="squats" value={range} id={`squat-${range}`} className="sr-only" />
-                {range}
-              </Label>
+                <SelectableCard
+                    key={range}
+                    value={range}
+                    selectedValue={formData.squats}
+                    onClick={value => updateFormData({ squats: value })}
+                    className="min-h-[50px] text-sm"
+                >
+                    {range}
+                </SelectableCard>
             ))}
-          </RadioGroup>
+          </div>
         </div>
       </div>
     </QuizStep>
   );
-}
-
-function cn(...inputs: (string | undefined | null | false)[]): string {
-    return inputs.filter(Boolean).join(' ');
 }
