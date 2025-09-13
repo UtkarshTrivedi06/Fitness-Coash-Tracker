@@ -12,7 +12,7 @@ export function WelcomeStep({ onNext }: WelcomeStepProps) {
   return (
     <div className="flex flex-col items-center justify-center text-center h-[450px]">
       <h2 className="font-headline text-4xl font-bold text-foreground mb-4">
-        Welcome to Motivate AI
+        Welcome to Coachify
       </h2>
       <p className="text-muted-foreground text-lg mb-8 max-w-md">
         Your personalized fitness journey starts now. Let&apos;s build the perfect
