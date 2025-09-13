@@ -26,41 +26,53 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
       isLastStep={false}
       onSubmit={() => {}}
     >
-      <div className="grid grid-cols-2 gap-4 md:gap-8 w-full max-w-md">
-        <SelectableCard
-          value="male"
-          selectedValue={formData.gender}
-          onClick={(value) => updateFormData({ gender: value as 'male' | 'female' })}
-        >
-          {maleAvatar && (
-             <Image
-                src={maleAvatar.imageUrl}
-                alt="Male avatar"
-                width={150}
-                height={225}
-                className="rounded-lg"
-                data-ai-hint={maleAvatar.imageHint}
-            />
-          )}
-          <span className="font-semibold text-lg">Male</span>
-        </SelectableCard>
-        <SelectableCard
-          value="female"
-          selectedValue={formData.gender}
-          onClick={(value) => updateFormData({ gender: value as 'male' | 'female' })}
-        >
-          {femaleAvatar && (
-            <Image
-                src={femaleAvatar.imageUrl}
-                alt="Female avatar"
-                width={150}
-                height={225}
-                className="rounded-lg"
-                data-ai-hint={femaleAvatar.imageHint}
-            />
-          )}
-          <span className="font-semibold text-lg">Female</span>
-        </SelectableCard>
+      <div className="w-full max-w-lg">
+        <div className="grid grid-cols-2 gap-4 md:gap-8">
+          <SelectableCard
+            value="male"
+            selectedValue={formData.gender}
+            onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other' })}
+          >
+            {maleAvatar && (
+               <Image
+                  src={maleAvatar.imageUrl}
+                  alt="Male avatar"
+                  width={150}
+                  height={225}
+                  className="rounded-lg"
+                  data-ai-hint={maleAvatar.imageHint}
+              />
+            )}
+            <span className="font-semibold text-lg">Male</span>
+          </SelectableCard>
+          <SelectableCard
+            value="female"
+            selectedValue={formData.gender}
+            onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other' })}
+          >
+            {femaleAvatar && (
+              <Image
+                  src={femaleAvatar.imageUrl}
+                  alt="Female avatar"
+                  width={150}
+                  height={225}
+                  className="rounded-lg"
+                  data-ai-hint={femaleAvatar.imageHint}
+              />
+            )}
+            <span className="font-semibold text-lg">Female</span>
+          </SelectableCard>
+        </div>
+        <div className="mt-4">
+           <SelectableCard
+            value="other"
+            selectedValue={formData.gender}
+            onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other' })}
+            className="min-h-[60px] flex items-center justify-center"
+          >
+            <span className="font-semibold text-lg">Other</span>
+          </SelectableCard>
+        </div>
       </div>
     </QuizStep>
   );

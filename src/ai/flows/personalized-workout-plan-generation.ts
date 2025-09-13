@@ -12,7 +12,7 @@ import {z} from 'genkit';
 
 const PersonalizedWorkoutPlanInputSchema = z.object({
   age: z.number().describe('The age of the user.'),
-  gender: z.enum(['male', 'female']).describe('The gender of the user.'),
+  gender: z.enum(['male', 'female', 'other']).describe('The gender of the user.'),
   height: z.number().describe('The height of the user in cm.'),
   weight: z.number().describe('The weight of the user in kg.'),
   workoutFrequency: z.string().describe('Current workout frequency of the user.'),
