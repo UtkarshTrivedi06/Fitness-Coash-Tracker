@@ -26,19 +26,20 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
       isLastStep={false}
       onSubmit={() => {}}
     >
-      <div className="w-full max-w-lg">
-        <div className="grid grid-cols-2 gap-4 md:gap-8">
+      <div className="w-full max-w-md">
+        <div className="grid grid-cols-1 gap-4">
           <SelectableCard
             value="male"
             selectedValue={formData.gender}
             onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other' })}
+            className="flex-row"
           >
             {maleAvatar && (
                <Image
                   src={maleAvatar.imageUrl}
                   alt="Male avatar"
-                  width={400}
-                  height={600}
+                  width={100}
+                  height={150}
                   className="rounded-lg object-cover aspect-[2/3]"
                   data-ai-hint={maleAvatar.imageHint}
               />
@@ -49,13 +50,14 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
             value="female"
             selectedValue={formData.gender}
             onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other' })}
+            className="flex-row"
           >
             {femaleAvatar && (
               <Image
                   src={femaleAvatar.imageUrl}
                   alt="Female avatar"
-                  width={400}
-                  height={600}
+                  width={100}
+                  height={150}
                   className="rounded-lg object-cover aspect-[2/3]"
                   data-ai-hint={femaleAvatar.imageHint}
               />
