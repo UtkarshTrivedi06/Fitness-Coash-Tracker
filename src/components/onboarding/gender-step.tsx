@@ -32,8 +32,9 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
             value="male"
             selectedValue={formData.gender}
             onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other' })}
-            className="flex-row"
+            className="flex-row justify-between"
           >
+            <span className="font-semibold text-lg">Male</span>
             {maleAvatar && (
                <Image
                   src={maleAvatar.imageUrl}
@@ -44,14 +45,14 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
                   data-ai-hint={maleAvatar.imageHint}
               />
             )}
-            <span className="font-semibold text-lg">Male</span>
           </SelectableCard>
           <SelectableCard
             value="female"
             selectedValue={formData.gender}
             onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other' })}
-            className="flex-row"
+            className="flex-row justify-between"
           >
+            <span className="font-semibold text-lg">Female</span>
             {femaleAvatar && (
               <Image
                   src={femaleAvatar.imageUrl}
@@ -62,7 +63,6 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
                   data-ai-hint={femaleAvatar.imageHint}
               />
             )}
-            <span className="font-semibold text-lg">Female</span>
           </SelectableCard>
         </div>
         <div className="mt-4">
