@@ -2,15 +2,15 @@
   "placeholderImages": [
     {
       "id": "male-avatar",
-      "description": "3D illustration of a man for gender selection",
-      "imageUrl": "https://picsum.photos/seed/male-avatar-3d-illustration/400/600",
-      "imageHint": "man 3d illustration"
+      "description": "3D Pixar-style illustration of a man crossing his arms, wearing a sleeveless t-shirt, on a white background.",
+      "imageUrl": "https://picsum.photos/seed/pixar-man-arms-crossed/400/600",
+      "imageHint": "pixar man"
     },
     {
       "id": "female-avatar",
-      "description": "3D illustration of a woman for gender selection",
-      "imageUrl": "https://picsum.photos/seed/female-avatar-3d-illustration/400/600",
-      "imageHint": "woman 3d illustration"
+      "description": "3D Pixar-style illustration of a woman crossing her arms, wearing a sleeveless t-shirt, on a white background.",
+      "imageUrl": "https://picsum.photos/seed/pixar-woman-arms-crossed/400/600",
+      "imageHint": "pixar woman"
     }
   ]
 }
