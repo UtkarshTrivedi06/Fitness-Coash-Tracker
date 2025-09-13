@@ -39,7 +39,7 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
                   alt="Male avatar"
                   width={150}
                   height={225}
-                  className="rounded-lg"
+                  className="rounded-lg object-cover aspect-[2/3]"
                   data-ai-hint={maleAvatar.imageHint}
               />
             )}
@@ -56,7 +56,7 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
                   alt="Female avatar"
                   width={150}
                   height={225}
-                  className="rounded-lg"
+                  className="rounded-lg object-cover aspect-[2/3]"
                   data-ai-hint={femaleAvatar.imageHint}
               />
             )}

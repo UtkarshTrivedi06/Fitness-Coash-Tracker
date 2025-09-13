@@ -4,13 +4,13 @@
       "id": "male-avatar",
       "description": "3D illustration of a man for gender selection",
       "imageUrl": "https://picsum.photos/seed/male-avatar/400/600",
-      "imageHint": "male avatar"
+      "imageHint": "male avatar 3d"
     },
     {
       "id": "female-avatar",
       "description": "3D illustration of a woman for gender selection",
       "imageUrl": "https://picsum.photos/seed/female-avatar/400/600",
-      "imageHint": "female avatar"
+      "imageHint": "female avatar 3d"
     }
   ]
 }
