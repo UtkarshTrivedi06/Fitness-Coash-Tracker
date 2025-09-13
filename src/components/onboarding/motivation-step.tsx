@@ -2,9 +2,7 @@
 
 import { QuizStep } from './quiz-step';
 import type { FormData } from './onboarding-flow';
-import { Button } from '@/components/ui/button';
-import { Check } from 'lucide-react';
-import { useState } from 'react';
+import { SelectableCard } from './selectable-card';
 
 type MotivationStepProps = {
   formData: FormData;
@@ -14,49 +12,47 @@ type MotivationStepProps = {
   onSubmit: () => void;
 };
 
-const questions = [
-  { key: 'confidenceGoal' as const, text: 'Do you want to feel more confident?' },
-  { key: 'stressGoal' as const, text: 'Do you want to live with less stress?' },
-  { key: 'bestSelfGoal' as const, text: 'Are you ready to become your best self?' },
+const goals = [
+  { key: 'confidenceGoal' as const, text: 'Feel more confident' },
+  { key: 'stressGoal' as const, text: 'Live with less stress' },
+  { key: 'bestSelfGoal' as const, text: 'Become my best self' },
 ];
 
 export function MotivationStep({ formData, updateFormData, onNext, onBack, onSubmit }: MotivationStepProps) {
-  const [answered, setAnswered] = useState<Record<string, boolean>>({
-    confidenceGoal: formData.confidenceGoal,
-    stressGoal: formData.stressGoal,
-    bestSelfGoal: formData.bestSelfGoal,
-  });
 
   const handleSelect = (key: 'confidenceGoal' | 'stressGoal' | 'bestSelfGoal') => {
-    const newValue = !answered[key];
-    setAnswered(prev => ({ ...prev, [key]: newValue }));
-    updateFormData({ [key]: newValue });
+    const currentGoals = {
+        confidenceGoal: formData.confidenceGoal,
+        stressGoal: formData.stressGoal,
+        bestSelfGoal: formData.bestSelfGoal,
+    }
+    updateFormData({ ...currentGoals, [key]: !currentGoals[key] });
   };
   
-  const allAnswered = questions.every(q => answered[q.key]);
+  const selectedCount = Object.values(goals).filter(g => formData[g.key]).length;
 
   return (
     <QuizStep
-      title="Let's Get Motivated!"
-      description="One last thing before we build your plan."
+      title="What are your goals?"
+      description="Select all that apply. This helps us personalize your journey."
       onNext={onNext}
       onBack={onBack}
       isFirstStep={false}
       isLastStep={true}
       onSubmit={onSubmit}
-      canProceed={allAnswered}
+      canProceed={selectedCount > 0}
     >
       <div className="w-full max-w-md space-y-4">
-        {questions.map((q) => (
-          <Button
-            key={q.key}
-            variant={answered[q.key] ? 'default' : 'outline'}
-            className="w-full justify-between h-14 text-lg transition-all duration-300"
-            onClick={() => handleSelect(q.key)}
+        {goals.map((goal) => (
+          <SelectableCard
+            key={goal.key}
+            value={goal.key}
+            selectedValue={formData[goal.key] ? goal.key : ''}
+            onClick={() => handleSelect(goal.key)}
+            className="min-h-[60px] flex-row justify-start"
           >
-            {q.text}
-            {answered[q.key] && <Check className="h-6 w-6" />}
-          </Button>
+            <span className="text-lg">{goal.text}</span>
+          </SelectableCard>
         ))}
       </div>
     </QuizStep>
