@@ -1,13 +1,22 @@
+
+'use client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { useRouter } from 'next/navigation';
 
 type ResultStepProps = {
   workoutPlan: string | null;
 };
 
 export function ResultStep({ workoutPlan }: ResultStepProps) {
+  const router = useRouter();
+
+  const handleStartWorkout = () => {
+    router.push('/dashboard');
+  };
+
   return (
     <div className="flex flex-col items-center justify-center text-center h-[450px]">
       <CheckCircle className="h-16 w-16 text-green-500 mb-4" />
@@ -30,7 +39,7 @@ export function ResultStep({ workoutPlan }: ResultStepProps) {
           </ScrollArea>
         </CardContent>
       </Card>
-      <Button size="lg" className="mt-6 w-full" onClick={() => alert("Let's go to the dashboard!")}>
+      <Button size="lg" className="mt-6 w-full" onClick={handleStartWorkout}>
         Start First Workout
       </Button>
     </div>

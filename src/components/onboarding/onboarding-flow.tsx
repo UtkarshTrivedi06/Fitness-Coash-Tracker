@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -108,6 +109,7 @@ Here is a plan tailored to your goals and preferences.
 Remember to warm up before each workout and cool down afterwards. Stay consistent and listen to your body!
 `;
       setWorkoutPlan(mockPlan);
+      localStorage.setItem('workoutPlan', mockPlan);
       setIsLoading(false);
     }, 3000);
   };
