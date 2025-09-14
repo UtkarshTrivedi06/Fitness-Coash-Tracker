@@ -9,6 +9,7 @@ type SelectableCardProps = {
   selectedValue: string;
   onClick: (value: string) => void;
   className?: string;
+  contentClassName?: string;
 };
 
 export function SelectableCard({
@@ -17,6 +18,7 @@ export function SelectableCard({
   selectedValue,
   onClick,
   className,
+  contentClassName,
 }: SelectableCardProps) {
   const isSelected = value === selectedValue;
   return (
@@ -31,7 +33,7 @@ export function SelectableCard({
       )}
       onClick={() => onClick(value)}
     >
-      <CardContent className="relative p-4 flex flex-col items-center justify-center gap-4">
+      <CardContent className={cn("relative p-4 flex flex-col items-center justify-center gap-4", contentClassName)}>
         {children}
         {isSelected && (
           <div className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground">

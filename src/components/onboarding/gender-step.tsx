@@ -32,7 +32,8 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
             value="male"
             selectedValue={formData.gender}
             onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other' })}
-            className="flex-row justify-between"
+            className="p-0"
+            contentClassName="flex-row justify-between items-center p-4"
           >
             <span className="font-semibold text-lg">Male</span>
             {maleAvatar && (
@@ -50,7 +51,8 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
             value="female"
             selectedValue={formData.gender}
             onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other' })}
-            className="flex-row justify-between"
+            className="p-0"
+            contentClassName="flex-row justify-between items-center p-4"
           >
             <span className="font-semibold text-lg">Female</span>
             {femaleAvatar && (
