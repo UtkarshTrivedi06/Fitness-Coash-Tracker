@@ -28,10 +28,10 @@ export function FitnessLevelStep({ formData, updateFormData }: FitnessLevelStepP
             value={level.value}
             selectedValue={formData.fitnessLevel}
             onClick={(value) => updateFormData({ fitnessLevel: value })}
-            className="min-h-[80px]"
+            className="min-h-[60px]"
           >
-            <span className="font-bold text-xl">{level.label}</span>
-            <p className="text-sm text-muted-foreground text-center">{level.description}</p>
+            <span className="font-bold text-lg">{level.label}</span>
+            <p className="text-xs text-muted-foreground text-center">{level.description}</p>
           </SelectableCard>
         ))}
       </div>
