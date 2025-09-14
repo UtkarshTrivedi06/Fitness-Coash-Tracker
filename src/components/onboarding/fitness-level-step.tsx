@@ -1,3 +1,4 @@
+
 'use client';
 import { SelectableCard } from './selectable-card';
 import { QuizStep } from './quiz-step';
@@ -27,7 +28,7 @@ export function FitnessLevelStep({ formData, updateFormData, onNext, onBack }: F
       isLastStep={false}
       onSubmit={() => {}}
     >
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-2xl">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-md md:max-w-2xl">
         {levels.map((level) => (
           <SelectableCard
             key={level.value}
