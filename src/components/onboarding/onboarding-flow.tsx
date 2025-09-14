@@ -135,7 +135,7 @@ Remember to warm up before each workout and cool down afterwards. Stay consisten
   };
 
   return (
-    <div className="w-full max-w-2xl rounded-2xl bg-card p-4 sm:p-8 shadow-lg">
+    <div className="w-full max-w-4xl rounded-2xl bg-card p-4 sm:p-8 shadow-2xl">
       <div className="mb-8 flex items-center justify-between">
         <Logo className={step > 0 ? 'hidden sm:flex' : ''} />
         {step > 0 && step <= totalSteps && (

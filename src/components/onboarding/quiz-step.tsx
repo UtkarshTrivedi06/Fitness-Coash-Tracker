@@ -29,17 +29,17 @@ export function QuizStep({
   canProceed = true,
 }: QuizStepProps) {
   return (
-    <div className="flex flex-col text-center min-h-[550px]">
-      <div>
-        <h2 className="font-headline text-3xl font-bold text-foreground mb-2">
+    <div className="flex h-full min-h-[550px] flex-col text-center">
+      <div className="flex flex-col items-center justify-center">
+        <h2 className="font-headline text-4xl font-bold text-foreground mb-3">
           {title}
         </h2>
-        <p className="text-muted-foreground mb-8">{description}</p>
+        <p className="text-muted-foreground text-lg mb-10 max-w-2xl">{description}</p>
       </div>
-      <div className="flex-grow flex items-center justify-center px-4">
+      <div className="flex-grow flex items-center justify-center">
         {children}
       </div>
-      <div className="mt-auto flex justify-between items-center pt-8">
+      <div className="mt-auto flex justify-between items-center pt-10">
         {!isFirstStep ? (
           <Button variant="ghost" onClick={onBack} className="transition-transform hover:scale-105">
             <ArrowLeft className="mr-2" />
