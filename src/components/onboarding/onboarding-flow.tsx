@@ -145,7 +145,7 @@ Remember to warm up before each workout and cool down afterwards. Stay consisten
         )}
       </div>
 
-      <div className="overflow-hidden relative h-[450px]">
+      <div className="overflow-hidden relative min-h-[550px]">
         <AnimatePresence initial={false} custom={animationDirection}>
           <motion.div
             key={step}

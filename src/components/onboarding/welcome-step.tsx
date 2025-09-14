@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -10,7 +11,7 @@ type WelcomeStepProps = {
 
 export function WelcomeStep({ onNext }: WelcomeStepProps) {
   return (
-    <div className="flex flex-col items-center justify-center text-center h-[450px]">
+    <div className="flex flex-col items-center justify-center text-center h-[550px]">
       <h2 className="font-headline text-4xl font-bold text-foreground mb-4">
         Welcome to Coachify
       </h2>

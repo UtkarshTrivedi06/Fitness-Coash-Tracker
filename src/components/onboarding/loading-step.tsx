@@ -1,8 +1,9 @@
+
 import { Dumbbell } from 'lucide-react';
 
 export function LoadingStep() {
   return (
-    <div className="flex flex-col items-center justify-center text-center h-[450px]">
+    <div className="flex flex-col items-center justify-center text-center h-[550px]">
       <style>
         {`
           @keyframes dumbbell-lift {

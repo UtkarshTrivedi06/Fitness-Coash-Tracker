@@ -19,7 +19,7 @@ export function ResultStep({ workoutPlan }: ResultStepProps) {
   };
 
   return (
-    <div className="flex h-[450px] flex-col items-center justify-center text-center">
+    <div className="flex h-[550px] flex-col items-center justify-center text-center">
       <motion.div
         initial={{ opacity: 0, scale: 0.5 }}
         animate={{ opacity: 1, scale: 1 }}

@@ -1,9 +1,9 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import React from 'react';
-import { ScrollArea } from '@/components/ui/scroll-area';
 
 type QuizStepProps = {
   title: string;
@@ -29,16 +29,16 @@ export function QuizStep({
   canProceed = true,
 }: QuizStepProps) {
   return (
-    <div className="flex h-[450px] flex-col text-center">
+    <div className="flex flex-col text-center min-h-[550px]">
       <div>
         <h2 className="font-headline text-3xl font-bold text-foreground mb-2">
           {title}
         </h2>
         <p className="text-muted-foreground mb-8">{description}</p>
       </div>
-      <ScrollArea className="flex-grow">
-        <div className="flex justify-center px-4">{children}</div>
-      </ScrollArea>
+      <div className="flex-grow flex items-center justify-center px-4">
+        {children}
+      </div>
       <div className="mt-auto flex justify-between items-center pt-8">
         {!isFirstStep ? (
           <Button variant="ghost" onClick={onBack} className="transition-transform hover:scale-105">
