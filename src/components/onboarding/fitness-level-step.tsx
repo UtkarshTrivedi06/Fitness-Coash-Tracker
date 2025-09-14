@@ -27,17 +27,17 @@ export function FitnessLevelStep({ formData, updateFormData, onNext, onBack }: F
       isLastStep={false}
       onSubmit={() => {}}
     >
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-2xl">
         {levels.map((level) => (
           <SelectableCard
             key={level.value}
             value={level.value}
             selectedValue={formData.fitnessLevel}
             onClick={(value) => updateFormData({ fitnessLevel: value })}
-            className="min-h-[120px]"
+            className="min-h-[100px]"
           >
             <span className="font-bold text-xl">{level.label}</span>
-            <p className="text-sm text-muted-foreground">{level.description}</p>
+            <p className="text-sm text-muted-foreground text-center">{level.description}</p>
           </SelectableCard>
         ))}
       </div>
