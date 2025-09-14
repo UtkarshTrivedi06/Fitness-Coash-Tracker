@@ -26,8 +26,7 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
       isLastStep={false}
       onSubmit={() => {}}
     >
-      <div className="w-full max-w-md">
-        <div className="grid grid-cols-1 gap-4">
+      <div className="w-full max-w-md space-y-4">
           <SelectableCard
             value="male"
             selectedValue={formData.gender}
@@ -66,8 +65,6 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
               />
             )}
           </SelectableCard>
-        </div>
-        <div className="mt-4">
            <SelectableCard
             value="other"
             selectedValue={formData.gender}
@@ -76,7 +73,6 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
           >
             <span className="font-semibold text-lg">Other</span>
           </SelectableCard>
-        </div>
       </div>
     </QuizStep>
   );
