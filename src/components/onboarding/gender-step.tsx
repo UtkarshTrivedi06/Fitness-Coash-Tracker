@@ -1,3 +1,4 @@
+
 'use client';
 import { SelectableCard } from './selectable-card';
 import { QuizStep } from './quiz-step';
@@ -26,60 +27,56 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
       isLastStep={false}
       onSubmit={() => {}}
     >
-      <div className="grid w-full max-w-4xl grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="flex flex-col items-center justify-center space-y-4">
-          <SelectableCard
-            value="male"
-            selectedValue={formData.gender}
-            onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other' })}
-            className="h-full w-full p-0"
-            contentClassName="flex-col p-6"
-          >
-            {maleAvatar && (
-               <Image
-                  src={maleAvatar.imageUrl}
-                  alt="Male avatar"
-                  width={150}
-                  height={225}
-                  className="mb-4 rounded-lg object-cover aspect-[2/3]"
-                  data-ai-hint={maleAvatar.imageHint}
-              />
-            )}
-            <span className="text-xl font-semibold">Male</span>
-          </SelectableCard>
-        </div>
-        <div className="flex flex-col items-center justify-center space-y-4">
-          <SelectableCard
-            value="female"
-            selectedValue={formData.gender}
-            onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other' })}
-            className="h-full w-full p-0"
-            contentClassName="flex-col p-6"
-          >
-            {femaleAvatar && (
+      <div className="w-full max-w-md space-y-4">
+        <SelectableCard
+          value="male"
+          selectedValue={formData.gender}
+          onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other' })}
+          className="h-full w-full p-0"
+          contentClassName="flex-row p-4 items-center justify-between"
+        >
+          <span className="text-xl font-semibold">Male</span>
+          {maleAvatar && (
               <Image
-                  src={femaleAvatar.imageUrl}
-                  alt="Female avatar"
-                  width={150}
-                  height={225}
-                  className="mb-4 rounded-lg object-cover aspect-[2/3]"
-                  data-ai-hint={femaleAvatar.imageHint}
-              />
-            )}
-             <span className="text-xl font-semibold">Female</span>
-          </SelectableCard>
-        </div>
+                src={maleAvatar.imageUrl}
+                alt="Male avatar"
+                width={80}
+                height={80}
+                className="rounded-lg object-cover aspect-square"
+                data-ai-hint={maleAvatar.imageHint}
+            />
+          )}
+        </SelectableCard>
+        
+        <SelectableCard
+          value="female"
+          selectedValue={formData.gender}
+          onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other' })}
+          className="h-full w-full p-0"
+          contentClassName="flex-row p-4 items-center justify-between"
+        >
+          <span className="text-xl font-semibold">Female</span>
+          {femaleAvatar && (
+            <Image
+                src={femaleAvatar.imageUrl}
+                alt="Female avatar"
+                width={80}
+                height={80}
+                className="rounded-lg object-cover aspect-square"
+                data-ai-hint={femaleAvatar.imageHint}
+            />
+          )}
+        </SelectableCard>
+
+        <SelectableCard
+            value="other"
+            selectedValue={formData.gender}
+            onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other'})}
+            className="min-h-[60px] flex items-center justify-center"
+        >
+            <span className="font-semibold text-lg">Other</span>
+        </SelectableCard>
       </div>
-       <div className="col-span-1 mt-4 w-full md:col-span-2">
-            <SelectableCard
-                value="other"
-                selectedValue={formData.gender}
-                onClick={(value) => updateFormData({ gender: value as 'male' | 'female' | 'other'})}
-                className="min-h-[60px] flex items-center justify-center"
-            >
-                <span className="font-semibold text-lg">Other</span>
-            </SelectableCard>
-        </div>
     </QuizStep>
   );
 }
