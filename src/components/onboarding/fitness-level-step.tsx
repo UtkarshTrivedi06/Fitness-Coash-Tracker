@@ -35,7 +35,7 @@ export function FitnessLevelStep({ formData, updateFormData, onNext, onBack }: F
             value={level.value}
             selectedValue={formData.fitnessLevel}
             onClick={(value) => updateFormData({ fitnessLevel: value })}
-            className="min-h-[100px]"
+            className="min-h-[80px]"
           >
             <span className="font-bold text-xl">{level.label}</span>
             <p className="text-sm text-muted-foreground text-center">{level.description}</p>
