@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Label } from '@/components/ui/label';
@@ -9,24 +10,17 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 type LifestyleStepProps = {
   formData: FormData;
   updateFormData: (field: Partial<FormData>) => void;
-  onNext: () => void;
-  onBack: () => void;
 };
 
 const stressLevels = ['low', 'medium', 'high'];
 const boredomTolerances = ['low', 'medium', 'high'];
 
 
-export function LifestyleStep({ formData, updateFormData, onNext, onBack }: LifestyleStepProps) {
+export function LifestyleStep({ formData, updateFormData }: LifestyleStepProps) {
   return (
     <QuizStep
       title="Your Lifestyle"
       description="These factors help us fine-tune your plan for better results."
-      onNext={onNext}
-      onBack={onBack}
-      isFirstStep={false}
-      isLastStep={false}
-      onSubmit={() => {}}
     >
       <div className="w-full max-w-sm space-y-8 text-left">
         <div className="space-y-4">

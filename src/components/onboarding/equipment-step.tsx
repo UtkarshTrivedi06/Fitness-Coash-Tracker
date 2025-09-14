@@ -1,3 +1,4 @@
+
 'use client';
 import { SelectableCard } from './selectable-card';
 import { QuizStep } from './quiz-step';
@@ -7,8 +8,6 @@ import { Home, Dumbbell, Sun } from 'lucide-react';
 type EquipmentStepProps = {
   formData: FormData;
   updateFormData: (field: Partial<FormData>) => void;
-  onNext: () => void;
-  onBack: () => void;
 };
 
 const equipment = [
@@ -17,16 +16,11 @@ const equipment = [
   { value: 'outdoors', label: 'Outdoors', icon: <Sun className="size-10" /> },
 ];
 
-export function EquipmentStep({ formData, updateFormData, onNext, onBack }: EquipmentStepProps) {
+export function EquipmentStep({ formData, updateFormData }: EquipmentStepProps) {
   return (
     <QuizStep
       title="What equipment do you have?"
       description="We'll build workouts based on what's available to you."
-      onNext={onNext}
-      onBack={onBack}
-      isFirstStep={false}
-      isLastStep={false}
-      onSubmit={() => {}}
     >
       <div className="grid grid-cols-3 gap-4 w-full max-w-lg">
         {equipment.map((item) => (

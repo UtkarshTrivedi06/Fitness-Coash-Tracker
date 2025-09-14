@@ -7,8 +7,6 @@ import type { FormData } from './onboarding-flow';
 type FitnessLevelStepProps = {
   formData: FormData;
   updateFormData: (field: Partial<FormData>) => void;
-  onNext: () => void;
-  onBack: () => void;
 };
 
 const levels = [
@@ -17,16 +15,11 @@ const levels = [
   { value: 'advanced', label: 'Advanced', description: 'I work out regularly' },
 ];
 
-export function FitnessLevelStep({ formData, updateFormData, onNext, onBack }: FitnessLevelStepProps) {
+export function FitnessLevelStep({ formData, updateFormData }: FitnessLevelStepProps) {
   return (
     <QuizStep
       title="What's your fitness level?"
       description="This helps us set the right starting point for you."
-      onNext={onNext}
-      onBack={onBack}
-      isFirstStep={false}
-      isLastStep={false}
-      onSubmit={() => {}}
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-md md:max-w-2xl">
         {levels.map((level) => (

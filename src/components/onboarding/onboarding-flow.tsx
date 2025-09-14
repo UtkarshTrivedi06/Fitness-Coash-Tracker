@@ -19,6 +19,8 @@ import { ResultStep } from './result-step';
 import { Progress } from '@/components/ui/progress';
 import { Logo } from '../logo';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Button } from '../ui/button';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 export type FormData = PersonalizedWorkoutPlanInput;
 
@@ -68,7 +70,10 @@ export function OnboardingFlow() {
     { component: LifestyleStep },
     { component: PreferencesStep },
     { component: AssessmentStep },
-    { component: MotivationStep },
+    { component: MotivationStep, canProceed: () => {
+        const { confidenceGoal, stressGoal, bestSelfGoal } = formData;
+        return confidenceGoal || stressGoal || bestSelfGoal;
+    }},
   ];
 
   const handleNext = () => {
@@ -115,6 +120,16 @@ Remember to warm up before each workout and cool down afterwards. Stay consisten
   };
 
   const CurrentStepComponent = steps[step]?.component;
+  const currentStepInfo = steps[step];
+
+  const isFirstStep = step === 0;
+  const isLastStep = step === steps.length - 1;
+
+  let canProceed = true;
+  if (currentStepInfo && 'canProceed' in currentStepInfo && typeof currentStepInfo.canProceed === 'function') {
+      canProceed = currentStepInfo.canProceed();
+  }
+
 
   const totalSteps = steps.length;
   const progress = (step / totalSteps) * 100;
@@ -135,7 +150,7 @@ Remember to warm up before each workout and cool down afterwards. Stay consisten
   };
 
   return (
-    <div className="w-full max-w-4xl rounded-2xl bg-card p-4 sm:p-8 shadow-2xl">
+    <div className="relative w-full max-w-4xl rounded-2xl bg-card p-4 shadow-2xl sm:p-8">
       <div className="mb-8 flex items-center justify-between">
         <Logo className={step > 0 ? 'hidden sm:flex' : ''} />
         {step > 0 && step <= totalSteps && (
@@ -145,7 +160,7 @@ Remember to warm up before each workout and cool down afterwards. Stay consisten
         )}
       </div>
 
-      <div className="overflow-hidden relative min-h-[550px]">
+      <div className="overflow-hidden relative min-h-[550px] pb-24">
         <AnimatePresence initial={false} custom={animationDirection}>
           <motion.div
             key={step}
@@ -161,11 +176,6 @@ Remember to warm up before each workout and cool down afterwards. Stay consisten
               <CurrentStepComponent
                 formData={formData}
                 updateFormData={updateFormData}
-                onNext={handleNext}
-                onBack={handleBack}
-                onSubmit={handleSubmit}
-                isFirstStep={step === 0}
-                isLastStep={step === totalSteps - 1}
               />
             ) : isLoading ? (
               <LoadingStep />
@@ -175,6 +185,40 @@ Remember to warm up before each workout and cool down afterwards. Stay consisten
           </motion.div>
         </AnimatePresence>
       </div>
+
+       {step > 0 && step < totalSteps && (
+         <div className="absolute bottom-8 left-8 right-8 flex justify-between">
+          {!isFirstStep ? (
+            <Button variant="ghost" onClick={handleBack} className="transition-transform hover:scale-105">
+              <ArrowLeft className="mr-2" />
+              Back
+            </Button>
+          ) : (
+            <div />
+          )}
+          
+          {isLastStep ? (
+            <Button onClick={handleSubmit} size="lg" disabled={!canProceed} className="transition-transform hover:scale-105 active:scale-95">
+              Generate My Plan
+              <ArrowRight className="ml-2" />
+            </Button>
+          ) : (
+            <Button onClick={handleNext} size="lg" disabled={!canProceed} className="transition-transform hover:scale-105 active:scale-95">
+              Next
+              <ArrowRight className="ml-2" />
+            </Button>
+          )}
+         </div>
+        )}
+
+        {step === 0 && (
+             <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+                <Button onClick={handleNext} size="lg" className="transition-transform hover:scale-105 active:scale-95">
+                    Start Your Journey
+                    <ArrowRight className="ml-2" />
+                </Button>
+            </div>
+        )}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { QuizStep } from './quiz-step';
@@ -7,11 +8,9 @@ import { cn } from '@/lib/utils';
 
 type BmiStepProps = {
   formData: FormData;
-  onNext: () => void;
-  onBack: () => void;
 };
 
-export function BmiStep({ formData, onNext, onBack }: BmiStepProps) {
+export function BmiStep({ formData }: BmiStepProps) {
   const { height, weight } = formData;
   const heightInMeters = height / 100;
   const bmi =
@@ -52,11 +51,6 @@ export function BmiStep({ formData, onNext, onBack }: BmiStepProps) {
     <QuizStep
       title="Your BMI Result"
       description="Body Mass Index (BMI) is a measure of body fat based on height and weight."
-      onNext={onNext}
-      onBack={onBack}
-      isFirstStep={false}
-      isLastStep={false}
-      onSubmit={() => {}}
     >
       <div className="w-full max-w-md text-center">
         <Card>

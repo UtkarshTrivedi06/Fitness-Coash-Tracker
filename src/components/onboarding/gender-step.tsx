@@ -9,11 +9,9 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 type GenderStepProps = {
   formData: FormData;
   updateFormData: (field: Partial<FormData>) => void;
-  onNext: () => void;
-  onBack: () => void;
 };
 
-export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderStepProps) {
+export function GenderStep({ formData, updateFormData }: GenderStepProps) {
   const maleAvatar = PlaceHolderImages.find(img => img.id === 'male-avatar');
   const femaleAvatar = PlaceHolderImages.find(img => img.id === 'female-avatar');
 
@@ -21,11 +19,6 @@ export function GenderStep({ formData, updateFormData, onNext, onBack }: GenderS
     <QuizStep
       title="Tell us about you"
       description="This helps us create a plan that's right for your body."
-      onNext={onNext}
-      onBack={onBack}
-      isFirstStep={false}
-      isLastStep={false}
-      onSubmit={() => {}}
     >
       <div className="w-full max-w-md space-y-4">
         <SelectableCard

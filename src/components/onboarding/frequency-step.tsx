@@ -1,3 +1,4 @@
+
 'use client';
 import { SelectableCard } from './selectable-card';
 import { QuizStep } from './quiz-step';
@@ -6,8 +7,6 @@ import type { FormData } from './onboarding-flow';
 type FrequencyStepProps = {
   formData: FormData;
   updateFormData: (field: Partial<FormData>) => void;
-  onNext: () => void;
-  onBack: () => void;
 };
 
 const frequencies = [
@@ -17,16 +16,11 @@ const frequencies = [
   { value: '5+ times a week', label: '5+ / week' },
 ];
 
-export function FrequencyStep({ formData, updateFormData, onNext, onBack }: FrequencyStepProps) {
+export function FrequencyStep({ formData, updateFormData }: FrequencyStepProps) {
   return (
     <QuizStep
       title="How often do you work out?"
       description="Honesty is key to building a plan that works for you."
-      onNext={onNext}
-      onBack={onBack}
-      isFirstStep={false}
-      isLastStep={false}
-      onSubmit={() => {}}
     >
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full">
         {frequencies.map((freq) => (

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { QuizStep } from './quiz-step';
@@ -7,9 +8,6 @@ import { SelectableCard } from './selectable-card';
 type MotivationStepProps = {
   formData: FormData;
   updateFormData: (field: Partial<FormData>) => void;
-  onNext: () => void;
-  onBack: () => void;
-  onSubmit: () => void;
 };
 
 const goals = [
@@ -18,7 +16,7 @@ const goals = [
   { key: 'bestSelfGoal' as const, text: 'Become my best self' },
 ];
 
-export function MotivationStep({ formData, updateFormData, onNext, onBack, onSubmit }: MotivationStepProps) {
+export function MotivationStep({ formData, updateFormData }: MotivationStepProps) {
 
   const handleSelect = (key: 'confidenceGoal' | 'stressGoal' | 'bestSelfGoal') => {
     const currentGoals = {
@@ -29,18 +27,10 @@ export function MotivationStep({ formData, updateFormData, onNext, onBack, onSub
     updateFormData({ ...currentGoals, [key]: !currentGoals[key] });
   };
   
-  const selectedCount = Object.values(goals).filter(g => formData[g.key]).length;
-
   return (
     <QuizStep
       title="What are your goals?"
       description="Select all that apply. This helps us personalize your journey."
-      onNext={onNext}
-      onBack={onBack}
-      isFirstStep={false}
-      isLastStep={true}
-      onSubmit={onSubmit}
-      canProceed={selectedCount > 0}
     >
       <div className="w-full max-w-md space-y-4">
         {goals.map((goal) => (

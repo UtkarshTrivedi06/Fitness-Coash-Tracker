@@ -1,3 +1,4 @@
+
 'use client';
 import { QuizStep } from './quiz-step';
 import type { FormData } from './onboarding-flow';
@@ -10,13 +11,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 type PreferencesStepProps = {
   formData: FormData;
   updateFormData: (field: Partial<FormData>) => void;
-  onNext: () => void;
-  onBack: () => void;
 };
 
 const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-export function PreferencesStep({ formData, updateFormData, onNext, onBack }: PreferencesStepProps) {
+export function PreferencesStep({ formData, updateFormData }: PreferencesStepProps) {
 
   const toggleDay = (day: string) => {
     const currentDays = formData.preferredWorkoutDays;
@@ -30,11 +29,6 @@ export function PreferencesStep({ formData, updateFormData, onNext, onBack }: Pr
     <QuizStep
       title="Your Preferences"
       description="How do you want to work out? Let's make it fit your life."
-      onNext={onNext}
-      onBack={onBack}
-      isFirstStep={false}
-      isLastStep={false}
-      onSubmit={() => {}}
     >
       <div className="w-full max-w-md space-y-6 text-left">
         <div className="space-y-3">

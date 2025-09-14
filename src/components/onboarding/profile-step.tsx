@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Input } from '@/components/ui/input';
@@ -8,20 +9,13 @@ import type { FormData } from './onboarding-flow';
 type ProfileStepProps = {
   formData: FormData;
   updateFormData: (field: Partial<FormData>) => void;
-  onNext: () => void;
-  onBack: () => void;
 };
 
-export function ProfileStep({ formData, updateFormData, onNext, onBack }: ProfileStepProps) {
+export function ProfileStep({ formData, updateFormData }: ProfileStepProps) {
   return (
     <QuizStep
       title="Your Stats"
       description="Let's get some basic information to tailor your plan."
-      onNext={onNext}
-      onBack={onBack}
-      isFirstStep={false}
-      isLastStep={false}
-      onSubmit={() => {}}
     >
       <div className="w-full max-w-sm space-y-6 text-left">
         <div className="grid w-full items-center gap-1.5">
