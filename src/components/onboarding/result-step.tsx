@@ -6,9 +6,10 @@ import { CheckCircle, PartyPopper } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
+import type { WorkoutPlan } from '@/app/dashboard/page';
 
 type ResultStepProps = {
-  workoutPlan: string | null;
+  workoutPlan: WorkoutPlan | null;
 };
 
 export function ResultStep({ workoutPlan }: ResultStepProps) {
@@ -16,6 +17,12 @@ export function ResultStep({ workoutPlan }: ResultStepProps) {
 
   const handleStartWorkout = () => {
     router.push('/dashboard');
+  };
+
+  const getPlanSummary = () => {
+    if (!workoutPlan) return 'No plan generated.';
+    const workoutDays = workoutPlan.filter(d => !d.isRestDay).length;
+    return `A ${workoutDays}-day plan featuring a mix of strength, cardio, and active recovery.`;
   };
 
   return (
@@ -49,21 +56,16 @@ export function ResultStep({ workoutPlan }: ResultStepProps) {
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.5 }}
-        className="w-full"
+        className="w-full max-w-md"
       >
         <Card className="w-full text-left shadow-lg">
           <CardHeader>
             <CardTitle className="text-xl">Your Weekly Workout</CardTitle>
           </CardHeader>
           <CardContent>
-            <ScrollArea className="h-28">
-              <div
-                className="prose prose-sm max-w-none dark:prose-invert"
-                dangerouslySetInnerHTML={{
-                  __html: workoutPlan?.replace(/\n/g, '<br />') || '',
-                }}
-              />
-            </ScrollArea>
+            <p className="prose prose-sm max-w-none dark:prose-invert text-muted-foreground">
+                {getPlanSummary()}
+            </p>
           </CardContent>
         </Card>
         <Button

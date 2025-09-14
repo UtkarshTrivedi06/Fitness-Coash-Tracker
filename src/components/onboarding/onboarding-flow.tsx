@@ -21,6 +21,7 @@ import { Logo } from '../logo';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Button } from '../ui/button';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import type { WorkoutPlan } from '@/app/dashboard/page';
 
 export type FormData = PersonalizedWorkoutPlanInput;
 
@@ -29,7 +30,7 @@ const initialFormData: FormData = {
   gender: 'male',
   height: 180,
   weight: 75,
-  workoutFrequency: '2-3 times a week',
+  workoutFrequency: '1-2 times a week',
   fitnessLevel: 'beginner',
   equipmentAccess: 'home',
   sleepHours: 7,
@@ -51,7 +52,7 @@ const initialFormData: FormData = {
 export function OnboardingFlow() {
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState<FormData>(initialFormData);
-  const [workoutPlan, setWorkoutPlan] = useState<string | null>(null);
+  const [workoutPlan, setWorkoutPlan] = useState<WorkoutPlan | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [animationDirection, setAnimationDirection] = useState(1);
 
@@ -90,31 +91,37 @@ export function OnboardingFlow() {
     setStep(prev => prev + 1);
     setIsLoading(true);
     // In a real app, you would call the AI flow here.
-    // For now, we'll simulate a delay and a response.
-    // const result = await generatePersonalizedWorkoutPlan(formData);
+    // For now, we'll simulate a delay and a structured response.
     setTimeout(() => {
-        const mockPlan = `
-### Your Personalized Workout Plan
-
-Here is a plan tailored to your goals and preferences.
-
-**Workout A: Full Body Strength** (Monday, Friday)
-1.  **Push-ups:** 3 sets of 6-8 reps
-2.  **Bodyweight Squats:** 3 sets of 15-20 reps
-3.  **Plank:** 3 sets, hold for 30-45 seconds
-4.  **Dumbbell Rows:** 3 sets of 10-12 reps per arm
-5.  **Jumping Jacks:** 3 sets of 60 seconds
-
-**Workout B: Cardio & Core** (Wednesday)
-1.  **Running/Jogging:** 20-30 minutes at a steady pace
-2.  **Crunches:** 3 sets of 15-20 reps
-3.  **Leg Raises:** 3 sets of 15-20 reps
-4.  **Burpees:** 3 sets of 8-10 reps
-
-Remember to warm up before each workout and cool down afterwards. Stay consistent and listen to your body!
-`;
+        const mockPlan: WorkoutPlan = [
+          { day: 'Monday', workoutType: 'Full Body Strength A', isRestDay: false, completed: false, exercises: [
+            { name: 'Push-ups', sets: 3, reps: '8-12' },
+            { name: 'Squats', sets: 3, reps: '10-15' },
+            { name: 'Plank', sets: 3, reps: '30s hold' },
+            { name: 'Dumbbell Rows', sets: 3, reps: '10-12/arm' },
+          ]},
+          { day: 'Tuesday', workoutType: 'Rest', isRestDay: true, completed: false, exercises: []},
+          { day: 'Wednesday', workoutType: 'Cardio & Core', isRestDay: false, completed: false, exercises: [
+            { name: 'Jumping Jacks', sets: 3, reps: '60s' },
+            { name: 'Crunches', sets: 3, reps: '15-20' },
+            { name: 'Leg Raises', sets: 3, reps: '15-20' },
+            { name: 'Burpees', sets: 3, reps: '8-10' },
+          ]},
+          { day: 'Thursday', workoutType: 'Rest', isRestDay: true, completed: false, exercises: []},
+          { day: 'Friday', workoutType: 'Full Body Strength B', isRestDay: false, completed: false, exercises: [
+            { name: 'Dumbbell Press', sets: 3, reps: '8-12' },
+            { name: 'Lunges', sets: 3, reps: '10-12/leg' },
+            { name: 'Glute Bridges', sets: 3, reps: '15-20' },
+            { name: 'Bicep Curls', sets: 3, reps: '10-12/arm' },
+          ]},
+          { day: 'Saturday', workoutType: 'Active Recovery', isRestDay: false, completed: false, exercises: [
+            { name: 'Light Jogging', sets: 1, reps: '20-30 min' },
+            { name: 'Stretching', sets: 1, reps: '10-15 min' },
+          ]},
+          { day: 'Sunday', workoutType: 'Rest', isRestDay: true, completed: false, exercises: []},
+        ];
       setWorkoutPlan(mockPlan);
-      localStorage.setItem('workoutPlan', mockPlan);
+      localStorage.setItem('workoutPlan', JSON.stringify(mockPlan));
       setIsLoading(false);
     }, 3000);
   };
