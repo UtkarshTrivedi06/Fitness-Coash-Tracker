@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Generates a personalized workout plan based on user input.
@@ -15,6 +16,8 @@ const PersonalizedWorkoutPlanInputSchema = z.object({
   gender: z.enum(['male', 'female', 'other']).describe('The gender of the user.'),
   height: z.number().describe('The height of the user in cm.'),
   weight: z.number().describe('The weight of the user in kg.'),
+  fitnessGoal: z.string().describe('The primary fitness goal of the user (e.g., Gain Muscle, Lose Weight).'),
+  trainingStyle: z.string().describe('The preferred training style of the user (e.g., Weight Training, Calisthenics).'),
   workoutFrequency: z.string().describe('Current workout frequency of the user.'),
   fitnessLevel: z.string().describe('Fitness level of the user (beginner, intermediate, advanced).'),
   equipmentAccess: z.string().describe('Available equipment for the user (home, gym, outdoors).'),
@@ -73,6 +76,8 @@ const prompt = ai.definePrompt({
   - Weight: {{{weight}}} kg
 
   **Fitness & Lifestyle:**
+  - Primary Fitness Goal: {{{fitnessGoal}}}
+  - Preferred Training Style: {{{trainingStyle}}}
   - Current Workout Frequency: {{{workoutFrequency}}}
   - Fitness Level: {{{fitnessLevel}}}
   - Equipment Access: {{{equipmentAccess}}}
@@ -99,11 +104,12 @@ const prompt = ai.definePrompt({
 
   **Instructions:**
   1. Create a 7-day plan, starting from Monday.
-  2. Adhere to the user's preferred workout days and number of workouts per week. Fill the remaining days as rest days.
-  3. If 'sleepHours' is low or 'stressLevels' is high, include at least one 'Active Recovery' day with activities like stretching or light jogging.
-  4. Tailor exercise difficulty to the user's 'fitnessLevel' and assessment results (pushups/squats).
-  5. Select exercises based on 'equipmentAccess'.
-  6. Return a structured JSON object that conforms to the output schema.
+  2. The plan must be tailored to the user's 'fitnessGoal' and 'trainingStyle'. For example, if goal is 'Gain Muscle', focus on hypertrophy; if 'Lose Weight', include cardio and strength.
+  3. Adhere to the user's preferred workout days and number of workouts per week. Fill the remaining days as rest days.
+  4. If 'sleepHours' is low or 'stressLevels' is high, include at least one 'Active Recovery' day with activities like stretching or light jogging.
+  5. Tailor exercise difficulty to the user's 'fitnessLevel' and assessment results (pushups/squats).
+  6. Select exercises based on 'equipmentAccess'.
+  7. Return a structured JSON object that conforms to the output schema.
 `,
 });
 

@@ -11,6 +11,8 @@ import { GenderStep } from './gender-step';
 import { ProfileStep } from './profile-step';
 import { BmiStep } from './bmi-step';
 import { FitnessLevelStep } from './fitness-level-step';
+import { GoalsStep } from './goals-step';
+import { TrainingStyleStep } from './training-style-step';
 import { FrequencyStep } from './frequency-step';
 import { EquipmentStep } from './equipment-step';
 import { LifestyleStep } from './lifestyle-step';
@@ -34,6 +36,8 @@ const initialFormData: FormData = {
   gender: 'male',
   height: 180,
   weight: 75,
+  fitnessGoal: 'General Fitness & Mobility',
+  trainingStyle: 'Weight Training',
   workoutFrequency: '1-2 times a week',
   fitnessLevel: 'beginner',
   equipmentAccess: 'home',
@@ -95,8 +99,10 @@ export function OnboardingFlow() {
     { component: ProfileStep },
     { component: BmiStep },
     { component: FitnessLevelStep },
+    { component: GoalsStep },
     { component: FrequencyStep },
     { component: EquipmentStep },
+    { component: TrainingStyleStep },
     { component: LifestyleStep },
     { component: PreferencesStep },
     { component: AssessmentStep },
