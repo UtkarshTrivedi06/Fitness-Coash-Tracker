@@ -2,7 +2,10 @@
 'use client';
 
 import { useState } from 'react';
-import type { PersonalizedWorkoutPlanInput } from '@/ai/flows/personalized-workout-plan-generation';
+import {
+  generatePersonalizedWorkoutPlan,
+  type PersonalizedWorkoutPlanInput,
+} from '@/ai/flows/personalized-workout-plan-generation';
 import { WelcomeStep } from './welcome-step';
 import { GenderStep } from './gender-step';
 import { ProfileStep } from './profile-step';
@@ -21,7 +24,8 @@ import { Logo } from '../logo';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Button } from '../ui/button';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import type { WorkoutPlan } from '@/app/dashboard/page';
+import type { WorkoutPlan } from '@/app/dashboard/plan/page';
+import { useToast } from '@/hooks/use-toast';
 
 export type FormData = PersonalizedWorkoutPlanInput;
 
@@ -49,12 +53,37 @@ const initialFormData: FormData = {
   bestSelfGoal: false,
 };
 
+const beginnerPlan: WorkoutPlan = [
+    { day: 'Monday', workoutType: 'Full Body Strength', isRestDay: false, completed: false, exercises: [
+      { name: 'Push-ups', sets: 3, reps: '5-8' },
+      { name: 'Squats', sets: 3, reps: '10-12' },
+      { name: 'Plank', sets: 3, reps: '20s hold' },
+    ]},
+    { day: 'Tuesday', workoutType: 'Rest', isRestDay: true, completed: false, exercises: []},
+    { day: 'Wednesday', workoutType: 'Full Body Strength', isRestDay: false, completed: false, exercises: [
+      { name: 'Dumbbell Rows', sets: 3, reps: '8-10/arm' },
+      { name: 'Lunges', sets: 3, reps: '8-10/leg' },
+      { name: 'Glute Bridges', sets: 3, reps: '12-15' },
+    ]},
+    { day: 'Thursday', workoutType: 'Rest', isRestDay: true, completed: false, exercises: []},
+    { day: 'Friday', workoutType: 'Cardio & Core', isRestDay: false, completed: false, exercises: [
+      { name: 'Jumping Jacks', sets: 3, reps: '30s' },
+      { name: 'Crunches', sets: 3, reps: '10-15' },
+      { name: 'Leg Raises', sets: 3, reps: '10-15' },
+    ]},
+    { day: 'Saturday', workoutType: 'Active Recovery', isRestDay: false, completed: false, exercises: [
+      { name: 'Stretching', sets: 1, reps: '15 min' },
+    ]},
+    { day: 'Sunday', workoutType: 'Rest', isRestDay: true, completed: false, exercises: []},
+  ];
+
 export function OnboardingFlow() {
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState<FormData>(initialFormData);
   const [workoutPlan, setWorkoutPlan] = useState<WorkoutPlan | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [animationDirection, setAnimationDirection] = useState(1);
+  const { toast } = useToast();
 
   const updateFormData = (field: Partial<FormData>) => {
     setFormData(prev => ({ ...prev, ...field }));
@@ -90,40 +119,27 @@ export function OnboardingFlow() {
     setAnimationDirection(1);
     setStep(prev => prev + 1);
     setIsLoading(true);
-    // In a real app, you would call the AI flow here.
-    // For now, we'll simulate a delay and a structured response.
-    setTimeout(() => {
-        const mockPlan: WorkoutPlan = [
-          { day: 'Monday', workoutType: 'Full Body Strength A', isRestDay: false, completed: false, exercises: [
-            { name: 'Push-ups', sets: 3, reps: '8-12' },
-            { name: 'Squats', sets: 3, reps: '10-15' },
-            { name: 'Plank', sets: 3, reps: '30s hold' },
-            { name: 'Dumbbell Rows', sets: 3, reps: '10-12/arm' },
-          ]},
-          { day: 'Tuesday', workoutType: 'Rest', isRestDay: true, completed: false, exercises: []},
-          { day: 'Wednesday', workoutType: 'Cardio & Core', isRestDay: false, completed: false, exercises: [
-            { name: 'Jumping Jacks', sets: 3, reps: '60s' },
-            { name: 'Crunches', sets: 3, reps: '15-20' },
-            { name: 'Leg Raises', sets: 3, reps: '15-20' },
-            { name: 'Burpees', sets: 3, reps: '8-10' },
-          ]},
-          { day: 'Thursday', workoutType: 'Rest', isRestDay: true, completed: false, exercises: []},
-          { day: 'Friday', workoutType: 'Full Body Strength B', isRestDay: false, completed: false, exercises: [
-            { name: 'Dumbbell Press', sets: 3, reps: '8-12' },
-            { name: 'Lunges', sets: 3, reps: '10-12/leg' },
-            { name: 'Glute Bridges', sets: 3, reps: '15-20' },
-            { name: 'Bicep Curls', sets: 3, reps: '10-12/arm' },
-          ]},
-          { day: 'Saturday', workoutType: 'Active Recovery', isRestDay: false, completed: false, exercises: [
-            { name: 'Light Jogging', sets: 1, reps: '20-30 min' },
-            { name: 'Stretching', sets: 1, reps: '10-15 min' },
-          ]},
-          { day: 'Sunday', workoutType: 'Rest', isRestDay: true, completed: false, exercises: []},
-        ];
-      setWorkoutPlan(mockPlan);
-      localStorage.setItem('workoutPlan', JSON.stringify(mockPlan));
+
+    try {
+      const result = await generatePersonalizedWorkoutPlan(formData);
+      const plan = result.workoutPlan;
+      if (!plan || plan.length === 0) {
+        throw new Error('Generated plan is empty.');
+      }
+      setWorkoutPlan(plan);
+      localStorage.setItem('workoutPlan', JSON.stringify(plan));
+    } catch (error) {
+      console.error('Failed to generate workout plan:', error);
+      toast({
+        title: 'Plan Generation Failed',
+        description: "We couldn't generate a custom plan. Using a default beginner plan.",
+        variant: 'destructive',
+      });
+      setWorkoutPlan(beginnerPlan);
+      localStorage.setItem('workoutPlan', JSON.stringify(beginnerPlan));
+    } finally {
       setIsLoading(false);
-    }, 3000);
+    }
   };
 
   const CurrentStepComponent = steps[step]?.component;

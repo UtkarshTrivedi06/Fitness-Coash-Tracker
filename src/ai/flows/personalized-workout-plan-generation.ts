@@ -35,8 +35,22 @@ const PersonalizedWorkoutPlanInputSchema = z.object({
 });
 export type PersonalizedWorkoutPlanInput = z.infer<typeof PersonalizedWorkoutPlanInputSchema>;
 
+const ExerciseSchema = z.object({
+  name: z.string().describe('The name of the exercise.'),
+  sets: z.number().describe('The number of sets.'),
+  reps: z.string().describe('The number of reps or duration.'),
+});
+
+const WorkoutDaySchema = z.object({
+  day: z.string().describe('The day of the week (e.g., Monday).'),
+  workoutType: z.string().describe('The type of workout (e.g., Full Body Strength, Cardio, Rest).'),
+  exercises: z.array(ExerciseSchema).describe('A list of exercises for the day.'),
+  isRestDay: z.boolean().describe('Whether this is a rest day.'),
+  completed: z.boolean().default(false).describe('Whether the workout is completed.'),
+});
+
 const PersonalizedWorkoutPlanOutputSchema = z.object({
-  workoutPlan: z.string().describe('A personalized workout plan based on the user input.'),
+  workoutPlan: z.array(WorkoutDaySchema).describe('A 7-day personalized workout plan based on the user input.'),
 });
 export type PersonalizedWorkoutPlanOutput = z.infer<typeof PersonalizedWorkoutPlanOutputSchema>;
 
@@ -50,31 +64,46 @@ const prompt = ai.definePrompt({
   name: 'personalizedWorkoutPlanPrompt',
   input: {schema: PersonalizedWorkoutPlanInputSchema},
   output: {schema: PersonalizedWorkoutPlanOutputSchema},
-  prompt: `You are an expert fitness coach. Generate a personalized workout plan for the user based on the following information:
+  prompt: `You are an expert fitness coach. Generate a structured 7-day personalized workout plan for the user based on the following information. Ensure the plan includes days for workouts and rest as appropriate, matching the user's preferences for workout days and frequency.
 
-  Age: {{{age}}}
-  Gender: {{{gender}}}
-  Height: {{{height}}} cm
-  Weight: {{{weight}}} kg
-  Current Workout Frequency: {{{workoutFrequency}}}
-  Fitness Level: {{{fitnessLevel}}}
-  Equipment Access: {{{equipmentAccess}}}
-  Sleep Hours: {{{sleepHours}}}
-  Stress Levels: {{{stressLevels}}}
-  Boredom Tolerance: {{{boredomTolerance}}}
-  Preferred Workout Days: {{#each preferredWorkoutDays}}{{{this}}} {{/each}}
-  Workouts Per Week: {{{workoutsPerWeek}}}
-  Preferred Workout Duration: {{{preferredWorkoutDuration}}}
-  Preferred Location: {{{preferredLocation}}}
-  Workout Style: {{{workoutStyle}}}
-  Flexibility Preference: {{{flexibilityPreference}}}
-  Pushups: {{{pushups}}}
-  Squats: {{{squats}}}
-  Confidence Goal: {{{confidenceGoal}}}
-  Stress Goal: {{{stressGoal}}}
-  Best Self Goal: {{{bestSelfGoal}}}
+  **User Profile:**
+  - Age: {{{age}}}
+  - Gender: {{{gender}}}
+  - Height: {{{height}}} cm
+  - Weight: {{{weight}}} kg
 
-  Create a workout plan that considers all of these factors. The workout plan should be clear and easy to follow.
+  **Fitness & Lifestyle:**
+  - Current Workout Frequency: {{{workoutFrequency}}}
+  - Fitness Level: {{{fitnessLevel}}}
+  - Equipment Access: {{{equipmentAccess}}}
+  - Average Sleep: {{{sleepHours}}} hours
+  - Stress Levels: {{{stressLevels}}}
+  - Boredom Tolerance: {{{boredomTolerance}}}
+
+  **Preferences:**
+  - Preferred Workout Days: {{#each preferredWorkoutDays}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}
+  - Workouts Per Week: {{{workoutsPerWeek}}}
+  - Preferred Workout Duration: {{{preferredWorkoutDuration}}}
+  - Preferred Location: {{{preferredLocation}}}
+  - Workout Style: {{{workoutStyle}}}
+  - Plan Flexibility: {{{flexibilityPreference}}}
+
+  **Assessment:**
+  - Pushups: {{{pushups}}}
+  - Squats: {{{squats}}}
+
+  **Goals:**
+  - Feel more confident: {{{confidenceGoal}}}
+  - Live with less stress: {{{stressGoal}}}
+  - Become best self: {{{bestSelfGoal}}}
+
+  **Instructions:**
+  1. Create a 7-day plan, starting from Monday.
+  2. Adhere to the user's preferred workout days and number of workouts per week. Fill the remaining days as rest days.
+  3. If 'sleepHours' is low or 'stressLevels' is high, include at least one 'Active Recovery' day with activities like stretching or light jogging.
+  4. Tailor exercise difficulty to the user's 'fitnessLevel' and assessment results (pushups/squats).
+  5. Select exercises based on 'equipmentAccess'.
+  6. Return a structured JSON object that conforms to the output schema.
 `,
 });
 
