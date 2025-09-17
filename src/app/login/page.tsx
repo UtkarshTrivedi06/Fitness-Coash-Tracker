@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -48,7 +49,7 @@ export default function LoginPage() {
         description: 'Welcome back!',
       });
       
-      router.push('/dashboard');
+      router.push('/onboarding');
 
     } catch (error: any) {
       console.error(error);
