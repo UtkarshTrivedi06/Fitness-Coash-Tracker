@@ -87,6 +87,8 @@ export default function RegisterPage() {
         errorMessage = 'This email is already registered. Please log in instead.';
       } else if (error.code === 'auth/invalid-email') {
         errorMessage = 'Please enter a valid email address.';
+      } else if (error.code === 'auth/configuration-not-found') {
+        errorMessage = 'Firebase configuration is missing or incorrect. Please contact support.';
       }
       toast({
         title: 'Registration Failed',
