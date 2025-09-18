@@ -50,7 +50,7 @@ const adaptiveWorkoutAdjustmentPrompt = ai.definePrompt({
   - User Feedback: Incorporate any feedback from the user regarding their experience with the current plan.
 
   Current Workout Plan:
-  {{workoutPlan}}
+  {{{workoutPlan}}}
 
   Workout History:
   {{workoutHistory}}
@@ -59,7 +59,7 @@ const adaptiveWorkoutAdjustmentPrompt = ai.definePrompt({
   {{performanceMetrics}}
 
   Adjusted Workout Plan:
-  `, // Missing Handlebars closing curly braces were fixed
+  `,
 });
 
 const adaptiveWorkoutAdjustmentFlow = ai.defineFlow(

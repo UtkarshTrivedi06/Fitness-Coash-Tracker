@@ -1,7 +1,7 @@
 
 'use client';
 
-import type { WorkoutDay } from '@/app/dashboard/page';
+import type { WorkoutDay } from '@/app/dashboard/plan/page';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Check, Dumbbell, Zap, Coffee, RefreshCw } from 'lucide-react';
