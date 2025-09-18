@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -11,6 +12,36 @@
       "description": "3D Pixar-style illustration of a woman crossing his arms, wearing a sleeveless t-shirt, on a white background.",
       "imageUrl": "https://i.postimg.cc/76BJJqdq/Whats-App-Image-2025-09-14-at-20-14-18-fd2ae24c.jpg",
       "imageHint": "3d avatar"
+    },
+    {
+      "id": "steps-icon",
+      "description": "A 3D icon of a shoe.",
+      "imageUrl": "https://picsum.photos/seed/steps-icon/100/100",
+      "imageHint": "shoe icon"
+    },
+    {
+      "id": "calories-icon",
+      "description": "A 3D icon of a flame.",
+      "imageUrl": "https://picsum.photos/seed/calories-icon/100/100",
+      "imageHint": "flame icon"
+    },
+    {
+      "id": "sleep-icon",
+      "description": "A 3D icon of a bed.",
+      "imageUrl": "https://picsum.photos/seed/sleep-icon/100/100",
+      "imageHint": "bed icon"
+    },
+    {
+      "id": "weight-icon",
+      "description": "A 3D icon of a scale.",
+      "imageUrl": "https://picsum.photos/seed/weight-icon/100/100",
+      "imageHint": "scale icon"
+    },
+    {
+      "id": "body-stats-icon",
+      "description": "A 3D icon of a body.",
+      "imageUrl": "https://picsum.photos/seed/body-stats-icon/100/100",
+      "imageHint": "body icon"
     }
   ]
 }

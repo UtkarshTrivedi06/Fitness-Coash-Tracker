@@ -44,9 +44,14 @@ export default function NewDashboardPage() {
       <header className="sticky top-0 z-20 border-b bg-card/80 backdrop-blur-sm">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <h1 className="text-xl font-bold">Dashboard</h1>
-          <Link href="/dashboard/plan" passHref>
-            <Button variant="ghost">Workout Plan</Button>
-          </Link>
+          <nav className="flex items-center gap-4">
+            <Link href="/dashboard/plan" passHref>
+              <Button variant="ghost">Workout Plan</Button>
+            </Link>
+            <Link href="/tracker" passHref>
+              <Button variant="ghost">Tracker</Button>
+            </Link>
+          </nav>
         </div>
       </header>
       <main className="flex-1 bg-muted/20">

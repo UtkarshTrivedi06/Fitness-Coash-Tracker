@@ -175,9 +175,14 @@ export default function WorkoutPlanPage() {
       <header className="sticky top-0 z-20 border-b bg-card/80 backdrop-blur-sm">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <Logo />
-           <Link href="/dashboard" passHref>
-            <Button variant="ghost">Dashboard</Button>
-          </Link>
+           <nav className="flex items-center gap-4">
+            <Link href="/dashboard" passHref>
+              <Button variant="ghost">Dashboard</Button>
+            </Link>
+            <Link href="/tracker" passHref>
+              <Button variant="ghost">Tracker</Button>
+            </Link>
+          </nav>
         </div>
       </header>
       <main className="container mx-auto flex-1 p-4 md:p-8">
