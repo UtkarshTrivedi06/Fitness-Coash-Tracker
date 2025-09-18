@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Logo } from '@/components/logo';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Plus, Shoe, Flame, Bed, Scale, PersonStanding, BarChart, History } from 'lucide-react';
+import { Plus, Footprints, Flame, Bed, Scale, PersonStanding, BarChart, History } from 'lucide-react';
 import { DailyGoalRing } from '@/components/tracker/daily-goal-ring';
 import { MetricCard } from '@/components/tracker/metric-card';
 import { ActivityLog } from '@/components/tracker/activity-log';
@@ -91,7 +91,7 @@ export default function TrackerPage() {
 
           {/* Metric Cards Grid */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 mb-8">
-             <MetricCard metric="steps" icon={<Shoe className="size-8" />} data={mockData.steps} />
+             <MetricCard metric="steps" icon={<Footprints className="size-8" />} data={mockData.steps} />
              <MetricCard metric="calories" icon={<Flame className="size-8" />} data={mockData.calories} />
              <MetricCard metric="sleep" icon={<Bed className="size-8" />} data={mockData.sleep} />
              <MetricCard metric="weight" icon={<Scale className="size-8" />} data={mockData.weight} />

@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Trash2, Edit, Dumbbell, Shoe, Flame, Bed, Scale } from 'lucide-react';
+import { Trash2, Edit, Dumbbell, Footprints, Flame, Bed, Scale } from 'lucide-react';
 import type { Activity, Metric } from './types';
 import { format, parseISO } from 'date-fns';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -14,7 +14,7 @@ type ActivityLogProps = {
 };
 
 const metricIcons: Record<Metric | 'workout', React.ReactNode> = {
-    steps: <Shoe className="size-5" />,
+    steps: <Footprints className="size-5" />,
     calories: <Flame className="size-5" />,
     sleep: <Bed className="size-5" />,
     weight: <Scale className="size-5" />,
